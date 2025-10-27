@@ -47,14 +47,14 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
       if (result.success) {
         setSubmitResult({ 
           success: true, 
-          message: 'School added successfully! You can view it in the schools directory.' 
+          message: 'School added successfully! Redirecting to schools directory...' 
         });
         form.reset();
         
         // Redirect after success
         setTimeout(() => {
           router.push('/show-schools');
-        }, 2000);
+        }, 1000);
       } else {
         setSubmitResult({ 
           success: false, 
@@ -202,11 +202,6 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
               )}
               {submitResult.message}
             </div>
-            {submitResult.success && (
-              <p className="text-sm mt-2 text-green-700">
-                Redirecting to schools directory...
-              </p>
-            )}
           </div>
         )}
 

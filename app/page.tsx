@@ -1,17 +1,19 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getSchools } from '@/lib/database';
+import { useSchools } from '@/hooks/useSchools';
 import Link from 'next/link';
 
-export default async function HomePage() {
-  const schools = await getSchools();
+export default function HomePage() {
+  const { schools } = useSchools();
 
   return (
     <div className="container mx-auto py-12 px-4">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">School Management System</h1>
+        <h1 className="text-4xl font-bold mb-4">School Management Demo</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-          A fully functional school management system where you can add and view schools in real-time.
+          A fully functional demo where you can add, view, and delete schools. All data is stored in your browser.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -34,7 +36,7 @@ export default async function HomePage() {
               Add Schools
             </CardTitle>
             <CardDescription>
-              Use our intuitive form to add new schools with complete information including contact details and location.
+              Use our intuitive form to add new schools with complete validation.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -54,14 +56,14 @@ export default async function HomePage() {
               Browse Schools
             </CardTitle>
             <CardDescription>
-              View all schools in a beautiful card layout. Perfect for showcasing school information to visitors.
+              View all schools in a beautiful card layout with delete functionality.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>✓ Beautiful card design</li>
               <li>✓ Contact information</li>
-              <li>✓ Location details</li>
+              <li>✓ Delete schools</li>
               <li>✓ Responsive layout</li>
             </ul>
           </CardContent>
@@ -70,19 +72,19 @@ export default async function HomePage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
-              <span className="text-2xl mr-2">🚀</span>
-              Instant Updates
+              <span className="text-2xl mr-2">💾</span>
+              Local Storage
             </CardTitle>
             <CardDescription>
-              See your changes immediately. Schools you add appear instantly in the directory.
+              All data is stored in your browser and persists between visits.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>✓ Real-time updates</li>
-              <li>✓ No page refresh needed</li>
-              <li>✓ Success feedback</li>
-              <li>✓ Error handling</li>
+              <li>✓ No backend required</li>
+              <li>✓ Works on Vercel</li>
+              <li>✓ Data persists</li>
+              <li>✓ Fast and simple</li>
             </ul>
           </CardContent>
         </Card>

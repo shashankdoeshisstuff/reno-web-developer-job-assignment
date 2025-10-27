@@ -32,7 +32,7 @@ export default function RootLayout({
         <main>{children}</main>
         <footer className="bg-gray-100 border-t mt-12">
           <div className="container mx-auto px-4 py-6 text-center text-gray-600">
-            <p>This is a demo application. Data is stored in memory and will reset on page refresh.</p>
+            <p>This is a demo application. Data is stored in your browser's local storage.</p>
           </div>
         </footer>
       </body>
