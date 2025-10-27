@@ -1,60 +1,86 @@
-// Simple in-memory database for demo purposes
-// In a real app, you would use a proper database
+'use server';
 
-let schools: any[] = [
-  {
-    id: 1,
-    name: "Greenwood High School",
-    address: "123 Education Street, Knowledge City",
-    city: "Boston",
-    state: "Massachusetts",
-    contact: "1234567890",
-    image: "/school.jpg",
-    email_id: "contact@greenwood.edu",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 2,
-    name: "Riverside Public School",
-    address: "456 Learning Avenue, Riverside",
-    city: "Chicago",
-    state: "Illinois",
-    contact: "9876543210",
-    image: "/school.jpg",
-    email_id: "info@riverside.edu",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 3,
-    name: "Sunshine Elementary",
-    address: "789 Wisdom Road, Sunnyville",
-    city: "Miami",
-    state: "Florida",
-    contact: "5551234567",
-    image: "/school.jpg",
-    email_id: "hello@sunshine.edu",
-    created_at: new Date().toISOString()
-  }
-];
+// Server-side storage using a simple JSON file approach
+// For a real app, you would use a proper database
 
-let nextId = 4;
+import fs from 'fs';
+import path from 'path';
 
-export async function getSchools() {
-  // Simulate database delay
-  await new Promise(resolve => setTimeout(resolve, 100));
-  return schools;
+// Define School interface
+export interface School {
+  id: number;
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  contact: string;
+  image: string;
+  email_id: string;
+  created_at: string;
 }
 
-export async function addSchool(school: any) {
-  // Simulate database delay
-  await new Promise(resolve => setTimeout(resolve, 500));
-  
-  const newSchool = {
-    ...school,
-    id: nextId++,
-    created_at: new Date().toISOString()
-  };
-  
-  schools.push(newSchool);
-  return { success: true, id: newSchool.id };
+const dataFilePath = path.join(process.cwd(), 'data', 'schools.json');
+
+// Ensure data directory exists
+const dataDir = path.dirname(dataFilePath);
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+// Initialize with sample data if file doesn't exist
+if (!fs.existsSync(dataFilePath)) {
+  const initialData: School[] = [
+    {
+      id: 1,
+      name: "Greenwood High School",
+      address: "123 Education Street, Knowledge City",
+      city: "Boston",
+      state: "Massachusetts",
+      contact: "1234567890",
+      image: "/school.jpg",
+      email_id: "contact@greenwood.edu",
+      created_at: new Date().toISOString()
+    },
+    {
+      id: 2,
+      name: "Riverside Public School",
+      address: "456 Learning Avenue, Riverside",
+      city: "Chicago",
+      state: "Illinois",
+      contact: "9876543210",
+      image: "/school.jpg",
+      email_id: "info@riverside.edu",
+      created_at: new Date().toISOString()
+    }
+  ];
+  fs.writeFileSync(dataFilePath, JSON.stringify(initialData, null, 2));
+}
+
+export async function getSchools(): Promise<School[]> {
+  try {
+    const data = fs.readFileSync(dataFilePath, 'utf8');
+    return JSON.parse(data) as School[];
+  } catch (error) {
+    console.error('Error reading schools:', error);
+    return [];
+  }
+}
+
+export async function addSchool(schoolData: Omit<School, 'id' | 'created_at'>): Promise<{ success: boolean; id?: number; error?: string }> {
+  try {
+    const schools = await getSchools();
+    const newSchool: School = {
+      ...schoolData,
+      id: schools.length > 0 ? Math.max(...schools.map((s: School) => s.id)) + 1 : 1,
+      created_at: new Date().toISOString()
+    };
+    
+    schools.push(newSchool);
+    fs.writeFileSync(dataFilePath, JSON.stringify(schools, null, 2));
+    
+    return { success: true, id: newSchool.id };
+  } catch (error) {
+    console.error('Error adding school:', error);
+    return { success: false, error: 'Failed to add school' };
+  }
 }

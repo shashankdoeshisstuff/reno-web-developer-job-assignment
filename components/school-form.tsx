@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface SchoolFormProps {
   onSubmit: (data: SchoolFormData & { image: string }) => Promise<{ success: boolean; id?: number; error?: string }>;
@@ -22,6 +23,7 @@ interface SchoolFormProps {
 export function SchoolForm({ onSubmit }: SchoolFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<{ success: boolean; message: string } | null>(null);
+  const router = useRouter();
 
   const form = useForm<SchoolFormData>({
     resolver: zodResolver(schoolFormSchema),
@@ -43,14 +45,28 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
       const result = await onSubmit({ ...data, image: '/school.jpg' });
       
       if (result.success) {
-        setSubmitResult({ success: true, message: 'School added successfully!' });
+        setSubmitResult({ 
+          success: true, 
+          message: 'School added successfully! You can view it in the schools directory.' 
+        });
         form.reset();
+        
+        // Redirect after success
+        setTimeout(() => {
+          router.push('/show-schools');
+        }, 2000);
       } else {
-        setSubmitResult({ success: false, message: result.error || 'Failed to add school' });
+        setSubmitResult({ 
+          success: false, 
+          message: result.error || 'Failed to add school. Please try again.' 
+        });
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      setSubmitResult({ success: false, message: 'An unexpected error occurred' });
+      setSubmitResult({ 
+        success: false, 
+        message: 'An unexpected error occurred. Please try again.' 
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -65,9 +81,13 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>School Name</FormLabel>
+                <FormLabel>School Name *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter school name" {...field} />
+                  <Input 
+                    placeholder="Enter school name" 
+                    {...field} 
+                    disabled={isSubmitting}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -79,9 +99,14 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
             name="email_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>Email Address *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter email address" type="email" {...field} />
+                  <Input 
+                    placeholder="Enter email address" 
+                    type="email" 
+                    {...field} 
+                    disabled={isSubmitting}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -93,9 +118,13 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
             name="contact"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Contact Number</FormLabel>
+                <FormLabel>Contact Number *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter contact number" {...field} />
+                  <Input 
+                    placeholder="Enter 10-digit contact number" 
+                    {...field} 
+                    disabled={isSubmitting}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -107,9 +136,13 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
             name="city"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>City</FormLabel>
+                <FormLabel>City *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter city" {...field} />
+                  <Input 
+                    placeholder="Enter city" 
+                    {...field} 
+                    disabled={isSubmitting}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -121,9 +154,13 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
             name="state"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>State</FormLabel>
+                <FormLabel>State *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter state" {...field} />
+                  <Input 
+                    placeholder="Enter state" 
+                    {...field} 
+                    disabled={isSubmitting}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -136,9 +173,13 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
           name="address"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Address</FormLabel>
+              <FormLabel>Full Address *</FormLabel>
               <FormControl>
-                <Input placeholder="Enter full address" {...field} />
+                <Input 
+                  placeholder="Enter complete address" 
+                  {...field} 
+                  disabled={isSubmitting}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -153,13 +194,51 @@ export function SchoolForm({ onSubmit }: SchoolFormProps) {
                 : 'bg-red-50 text-red-800 border border-red-200'
             }`}
           >
-            {submitResult.message}
+            <div className="flex items-center">
+              {submitResult.success ? (
+                <span className="text-green-500 mr-2">✓</span>
+              ) : (
+                <span className="text-red-500 mr-2">✗</span>
+              )}
+              {submitResult.message}
+            </div>
+            {submitResult.success && (
+              <p className="text-sm mt-2 text-green-700">
+                Redirecting to schools directory...
+              </p>
+            )}
           </div>
         )}
 
-        <Button type="submit" disabled={isSubmitting} className="w-full">
-          {isSubmitting ? 'Adding School...' : 'Add School'}
-        </Button>
+        <div className="flex space-x-4">
+          <Button 
+            type="submit" 
+            disabled={isSubmitting} 
+            className="flex-1"
+            size="lg"
+          >
+            {isSubmitting ? (
+              <>
+                <span className="animate-spin mr-2">⏳</span>
+                Adding School...
+              </>
+            ) : (
+              'Add School'
+            )}
+          </Button>
+          <Button 
+            type="button" 
+            variant="outline" 
+            onClick={() => form.reset()}
+            disabled={isSubmitting}
+          >
+            Clear Form
+          </Button>
+        </div>
+
+        <div className="text-xs text-muted-foreground text-center">
+          <p>* All fields are required</p>
+        </div>
       </form>
     </Form>
   );

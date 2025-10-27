@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Greenwood High School",
+    "address": "123 Education Street, Knowledge City",
+    "city": "Boston",
+    "state": "Massachusetts",
+    "contact": "1234567890",
+    "image": "/school.jpg",
+    "email_id": "contact@greenwood.edu",
+    "created_at": "2025-10-27T11:00:21.660Z"
+  },
+  {
+    "id": 2,
+    "name": "Riverside Public School",
+    "address": "456 Learning Avenue, Riverside",
+    "city": "Chicago",
+    "state": "Illinois",
+    "contact": "9876543210",
+    "image": "/school.jpg",
+    "email_id": "info@riverside.edu",
+    "created_at": "2025-10-27T11:00:21.660Z"
+  },
+  {
+    "name": "asdfasdfadsf",
+    "address": "adsfadsf",
+    "city": "adsfadsfa",
+    "state": "adsfadsf",
+    "contact": "24524524352",
+    "email_id": "asdfasd@email.com",
+    "image": "/school.jpg",
+    "id": 3,
+    "created_at": "2025-10-27T11:09:18.858Z"
+  }
+]

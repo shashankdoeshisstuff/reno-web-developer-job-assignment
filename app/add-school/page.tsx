@@ -15,7 +15,7 @@ export default function AddSchoolPage() {
         <CardHeader>
           <CardTitle className="text-2xl font-bold">Add New School</CardTitle>
           <CardDescription>
-            Fill in the details below to add a new school. All fields are required and validated in real-time.
+            Fill in the details below to add a new school to the directory. All fields are required.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -25,13 +25,15 @@ export default function AddSchoolPage() {
 
       <Card className="max-w-4xl mx-auto mt-8">
         <CardHeader>
-          <CardTitle className="text-lg">Demo Note</CardTitle>
+          <CardTitle className="text-lg">How to Add a School</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            This is a demo application. Schools are stored in memory and will reset when the page refreshes.
-            In a production environment, this would connect to a real database.
-          </p>
+          <div className="space-y-2 text-sm text-muted-foreground">
+            <p>1. Fill out all the fields in the form above</p>
+            <p>2. Click the &quot;Add School&quot; button</p>
+            <p>3. You&apos;ll see a success message when the school is added</p>
+            <p>4. Go to &quot;View Schools&quot; to see your newly added school</p>
+          </div>
         </CardContent>
       </Card>
     </div>
